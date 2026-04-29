@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精益物流管理与改善 - 课件展示</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .slide-container {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .slide-active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(229, 231, 235, 0.5);
+        }
+
+        .waste-card:hover {
+            transform: scale(1.02);
+            transition: all 0.3s ease;
+        }
+
+        .progress-bar {
+            transition: width 0.4s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 w-full bg-white shadow-sm z-50 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold">L</div>
+            <span class="text-xl font-bold tracking-tight text-blue-900">精益物流管理与改善</span>
+        </div>
+        <div class="flex items-center space-x-4">
+            <span id="page-indicator" class="text-sm font-medium text-gray-500">第 1 / 10 页</span>
+        </div>
+    </nav>
+
+    <!-- 进度条 -->
+    <div class="fixed top-[64px] left-0 w-full h-1 bg-gray-200 z-50">
+        <div id="progress" class="h-full bg-blue-500 progress-bar" style="width: 10%"></div>
+    </div>
+
+    <!-- 内容区域 -->
+    <main class="pt-24 pb-32 px-4 max-w-5xl mx-auto min-h-screen">
+        
+        <!-- Slide 1: 封面 -->
+        <section id="slide-1" class="slide-container slide-active">
+            <div class="text-center py-20 bg-gradient-to-br from-blue-700 to-indigo-900 rounded-3xl text-white shadow-2xl mb-8">
+                <h1 class="text-5xl font-extrabold mb-6">精益物流：消除浪费与价值流优化</h1>
+                <p class="text-xl opacity-90 mb-10">通过识别七大浪费实现物流体系的卓越运营</p>
+                <div class="flex justify-center space-x-4">
+                    <span class="px-4 py-2 bg-white/20 rounded-full text-sm">主讲：物流管理系</span>
+                    <span class="px-4 py-2 bg-white/20 rounded-full text-sm">版本：2024.1.0</span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="glass-card p-6 rounded-2xl shadow-sm border-l-4 border-blue-500">
+                    <h3 class="font-bold text-lg mb-2 text-blue-900">教学目标</h3>
+                    <p class="text-gray-600 text-sm">掌握精益物流核心理论，能独立识别物流场景中的浪费现象并提出改善方案。</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-sm border-l-4 border-emerald-500">
+                    <h3 class="font-bold text-lg mb-2 text-emerald-900">重点</h3>
+                    <p class="text-gray-600 text-sm">物流视角下的“七大浪费”适配性定义及量化评估方法。</p>
+                </div>
+                <div class="glass-card p-6 rounded-2xl shadow-sm border-l-4 border-amber-500">
+                    <h3 class="font-bold text-lg mb-2 text-amber-900">难点</h3>
+                    <p class="text-gray-600 text-sm">从“局部优化”向“全链路价值流”思维的转变，以及隐性浪费的挖掘。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: 课程导论 -->
+        <section id="slide-2" class="slide-container">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-gray-900">什么是精益物流？</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto mt-4"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div class="space-y-6">
+                    <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                        <p class="text-lg leading-relaxed text-blue-900">
+                            精益物流（Lean Logistics）是指以<strong>客户需求</strong>为拉动起点，通过优化流程，消除从供应商到客户整个供应链中的<strong>一切非增值活动</strong>。
+                        </p>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="bg-blue-100 text-blue-600 p-1 rounded-full mr-3 mt-1">✓</span>
+                            <span><strong>核心公式：</strong> $利润 = 售价 - 成本$ (在售价受限时，利润提升依赖于消除浪费)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="bg-blue-100 text-blue-600 p-1 rounded-full mr-3 mt-1">✓</span>
+                            <span><strong>驱动力：</strong> 由“推式”变为“拉式”</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-gray-200 h-64 rounded-2xl flex items-center justify-center text-gray-400 italic">
+                    [此处可插入一张传统物流与精益物流对比示意图]
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3-9: 七大浪费详细展示 (通过JS动态渲染或静态编写) -->
+        <section id="slide-3" class="slide-container">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">1. 过量/过早配送的浪费 (Over-Logistics)</h2>
+                <p class="text-gray-500 mt-2">对应制造中的“过量生产”</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm space-y-6">
+                <div class="flex items-center space-x-4 text-red-600 font-bold">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                    <span>这是最严重的浪费！它掩盖了所有其他问题。</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="border p-4 rounded-xl">
+                        <h4 class="font-bold mb-2">物流表现：</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>客户还没要货，就提前把车派出去</li>
+                            <li>为了填满载重率，强行配送额外货物</li>
+                            <li>过度频繁且小批量，但并未实现同步化</li>
+                        </ul>
+                    </div>
+                    <div class="border p-4 rounded-xl bg-red-50 border-red-100">
+                        <h4 class="font-bold mb-2 text-red-900">后果：</h4>
+                        <p class="text-red-800 text-sm italic">导致下游收货位拥堵、库存积压、搬运量翻倍，并产生不必要的管理费用。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-4" class="slide-container">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">2. 等待的浪费 (Waiting)</h2>
+                <p class="text-gray-500 mt-2">物流中“静止”的资产就是亏损</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-sm space-y-6">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-bold text-blue-600 mb-4 uppercase tracking-wider">典型场景</h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between p-3 bg-gray-50 rounded-lg">
+                                <span>司机等装车</span><span class="text-red-500 font-mono">Waste!</span>
+                            </div>
+                            <div class="flex justify-between p-3 bg-gray-50 rounded-lg">
+                                <span>货物等清关/报检</span><span class="text-red-500 font-mono">Waste!</span>
+                            </div>
+                            <div class="flex justify-between p-3 bg-gray-50 rounded-lg">
+                                <span>叉车等电梯</span><span class="text-red-500 font-mono">Waste!</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center bg-blue-900 text-white p-6 rounded-2xl">
+                        <h4 class="text-xl font-bold mb-4">改善思考：</h4>
+                        <p class="opacity-80 leading-relaxed">
+                            等待通常源于<strong>流程失衡</strong>或<strong>信息不同步</strong>。引入预约系统（Slot Management）和看板（Kanban）是关键。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-5" class="slide-container">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">3. 无效搬运与空驶 (Transportation)</h2>
+                <p class="text-gray-500 mt-2">搬运本身不创造价值，反而增加成本和货损风险</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="waste-card glass-card p-6 rounded-2xl text-center">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold">1</div>
+                    <h4 class="font-bold mb-2">多次触碰</h4>
+                    <p class="text-xs text-gray-500">同一件货从入库到出库被移动了5次以上。</p>
+                </div>
+                <div class="waste-card glass-card p-6 rounded-2xl text-center">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold">2</div>
+                    <h4 class="font-bold mb-2">返程空载</h4>
+                    <p class="text-xs text-gray-500">干线运输车辆返程空驶率高达40%。</p>
+                </div>
+                <div class="waste-card glass-card p-6 rounded-2xl text-center">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mx-auto mb-4 font-bold">3</div>
+                    <h4 class="font-bold mb-2">路径冗余</h4>
+                    <p class="text-xs text-gray-500">因为仓库库位规划不合理导致的“折返跑”。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 更多浪费直接简化整合展示或分页 -->
+        <section id="slide-6" class="slide-container">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-gray-900">4. 过度处理的浪费 (Over-processing)</h2>
+                <p class="text-gray-500 mt-2">“做得比客户要求的更好”在精益中也是浪费</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-full max-w-2xl bg-white p-6 rounded-2xl shadow-sm border">
+                    <p class="text-gray-700 italic mb-6">“我们为了防止万一，给每个产品都缠了10层拉伸膜，其实客户拆开后马上就扔掉，且只需要3层就够了。”</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center space-x-3 text-sm">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            <span><strong>包装冗余：</strong> 超过保护需求的包装耗材。</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-sm">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            <span><strong>单据冗余：</strong> 多次手工抄录同一套运单信息。</span>
+                        </li>
+                        <li class="flex items-center space-x-3 text-sm">
+                            <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+                            <span><strong>检查冗余：</strong> 缺乏信任导致的入库、出库、装车重复扫描。</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-7" class="slide-container">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">5. 库存积压的浪费 (Inventory)</h2>
+                <p class="text-gray-500 mt-2">库存是“万恶之源”</p>
+            </div>
+            <div class="relative py-10 flex justify-center">
+                <!-- 海水与岩石隐喻图 -->
+                <div class="w-full h-48 bg-gradient-to-t from-blue-300 to-transparent rounded-b-3xl relative overflow-hidden flex items-end justify-around pb-4 border-b-4 border-blue-600">
+                    <div class="absolute inset-0 flex items-center justify-center text-blue-900/10 font-black text-6xl select-none">INVENTORY</div>
+                    <div class="w-12 h-16 bg-gray-700 rounded-t-lg flex flex-col items-center justify-center text-[8px] text-white p-1"><span>流程</span><span>瓶颈</span></div>
+                    <div class="w-16 h-24 bg-gray-700 rounded-t-lg flex flex-col items-center justify-center text-[8px] text-white p-1"><span>信息</span><span>断层</span></div>
+                    <div class="w-10 h-10 bg-gray-700 rounded-t-lg flex flex-col items-center justify-center text-[8px] text-white p-1"><span>货损</span></div>
+                    <div class="w-14 h-20 bg-gray-700 rounded-t-lg flex flex-col items-center justify-center text-[8px] text-white p-1"><span>准时率</span><span>低</span></div>
+                </div>
+            </div>
+            <div class="mt-6 p-6 bg-amber-50 border border-amber-200 rounded-xl">
+                <p class="text-sm text-amber-900 font-medium">精益观点：高库存像海水，掩盖了物流体系下方的各种“岩石”（管理问题）。只有降低水位，岩石才会露出来，我们才能解决它。</p>
+            </div>
+        </section>
+
+        <section id="slide-8" class="slide-container">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">6. 无效动作的浪费 (Motion)</h2>
+                <p class="text-gray-500 mt-2">区分“工作”与“动作”</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-2xl border shadow-sm">
+                    <h4 class="font-bold text-red-600 mb-4">常见的无效动作：</h4>
+                    <ul class="space-y-2 text-sm text-gray-600">
+                        <li>• 弯腰寻找地面的货位标签</li>
+                        <li>• 伸手到货架最深处取货</li>
+                        <li>• 反复开启/关闭不必要的仓库门</li>
+                        <li>• 在系统中多次点击才能完成确认</li>
+                    </ul>
+                </div>
+                <div class="flex items-center justify-center bg-gray-100 rounded-2xl border-2 border-dashed border-gray-300">
+                    <p class="text-gray-400 text-sm p-8 text-center italic">
+                        [此处可展示动画：仓库捡货员的Spaghetti Diagram（意大利面图），展示改善前后的行走轨迹对比]
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="slide-9" class="slide-container">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">7. 货损与差错的浪费 (Defects)</h2>
+                <p class="text-gray-500 mt-2">一次做对是最低成本的物流</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+                <div class="p-4 bg-white rounded-xl border border-red-100 shadow-sm">
+                    <div class="text-2xl font-bold text-red-500 mb-1">200%</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-tighter">成本损失</div>
+                    <p class="mt-2 text-xs">错发货需要承担回程+重发运费</p>
+                </div>
+                <div class="p-4 bg-white rounded-xl border border-red-100 shadow-sm">
+                    <div class="text-2xl font-bold text-red-500 mb-1">0</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-tighter">信任度</div>
+                    <p class="mt-2 text-xs">频繁破损将导致大客户流失</p>
+                </div>
+                <div class="p-4 bg-white rounded-xl border border-red-100 shadow-sm">
+                    <div class="text-2xl font-bold text-red-500 mb-1">Time</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-tighter">时间浪费</div>
+                    <p class="mt-2 text-xs">逆向物流处理耗费极大精力</p>
+                </div>
+                <div class="p-4 bg-white rounded-xl border border-red-100 shadow-sm">
+                    <div class="text-2xl font-bold text-red-500 mb-1">Admin</div>
+                    <div class="text-xs text-gray-500 uppercase tracking-tighter">行政成本</div>
+                    <p class="mt-2 text-xs">索赔与沟通的巨量工时浪费</p>
+                </div>
+            </div>
+            <div class="mt-8 p-6 bg-emerald-900 text-white rounded-2xl">
+                <h4 class="font-bold mb-2">精益对策：防错 (Poka-Yoke)</h4>
+                <p class="text-sm opacity-80">例如：使用称重校验防止漏发、使用二维码强制匹配库位、使用视觉传感器监控叉车碰撞。</p>
+            </div>
+        </section>
+
+        <!-- Slide 10: 总结与改善路径 -->
+        <section id="slide-10" class="slide-container">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-gray-900">课程总结与改善路径</h2>
+                <div class="h-1 w-20 bg-blue-600 mx-auto mt-4"></div>
+            </div>
+            <div class="space-y-8">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-white rounded-2xl border">
+                        <h4 class="font-bold text-blue-900 mb-4 flex items-center">
+                            <span class="mr-2">📝</span> 课后思考
+                        </h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            请观察您身边的快递网点或公司物流部，记录下半小时内你观察到的“七大浪费”现象，并尝试分析产生的原因是<strong>设备、人员、还是制度</strong>？
+                        </p>
+                    </div>
+                    <div class="p-6 bg-blue-600 text-white rounded-2xl shadow-xl">
+                        <h4 class="font-bold mb-4 flex items-center">
+                            <span class="mr-2">🚀</span> 改善口诀
+                        </h4>
+                        <div class="space-y-2 text-sm font-medium">
+                            <p>ECRS法则：</p>
+                            <p>Eliminate (取消非增值)</p>
+                            <p>Combine (合并相关流程)</p>
+                            <p>Rearrange (重排优化顺序)</p>
+                            <p>Simplify (简化复杂操作)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center py-10">
+                    <p class="text-gray-400 text-sm italic">本课程结束，感谢您的聆听！</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部控制栏 -->
+    <footer class="fixed bottom-0 w-full bg-white border-t px-6 py-4 flex justify-between items-center shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+        <button id="prev-btn" class="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed">
+            上一页
+        </button>
+        <div class="flex space-x-2">
+            <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-500"></button>
+            <button onclick="goToSlide(2)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-500"></button>
+            <button onclick="goToSlide(3)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-500"></button>
+            <button onclick="goToSlide(10)" class="w-3 h-3 rounded-full bg-gray-300 hover:bg-blue-500"></button>
+        </div>
+        <button id="next-btn" class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl shadow-lg shadow-blue-200 transition-all">
+            下一页
+        </button>
+    </footer>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageIndicator = document.getElementById('page-indicator');
+        const progressBar = document.getElementById('progress');
+
+        function updateSlide() {
+            // 隐藏所有 Slide
+            document.querySelectorAll('.slide-container').forEach(slide => {
+                slide.classList.remove('slide-active');
+            });
+
+            // 显示当前 Slide
+            document.getElementById(`slide-${currentSlide}`).classList.add('slide-active');
+
+            // 更新 UI
+            pageIndicator.innerText = `第 ${currentSlide} / ${totalSlides} 页`;
+            progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+            // 按钮状态
+            prevBtn.disabled = currentSlide === 1;
+            if (currentSlide === totalSlides) {
+                nextBtn.innerText = "完成";
+            } else {
+                nextBtn.innerText = "下一页";
+            }
+            
+            // 滚动回顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            updateSlide();
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                updateSlide();
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides) {
+                currentSlide++;
+                updateSlide();
+            } else {
+                const modal = document.createElement('div');
+                modal.className = "fixed inset-0 bg-black/50 flex items-center justify-center z-[100] px-4";
+                modal.innerHTML = `
+                    <div class="bg-white p-8 rounded-2xl max-w-sm w-full text-center shadow-2xl">
+                        <div class="text-5xl mb-4">🏆</div>
+                        <h3 class="text-2xl font-bold mb-2 text-gray-900">恭喜完成学习</h3>
+                        <p class="text-gray-600 mb-6">您已掌握精益物流七大浪费的核心知识点。</p>
+                        <button onclick="this.parentElement.parentElement.remove()" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl">返回课程</button>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+        });
+
+        // 初始化
+        updateSlide();
+
+        // 键盘支持
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown') nextBtn.click();
+            if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevBtn.click();
+        });
+    </script>
+</body>
+</html>
