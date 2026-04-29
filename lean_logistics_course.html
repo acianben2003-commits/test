@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>精益物流管理与改善 - 七大浪费理论</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1E40AF;
+            --primary-light: #3B82F6;
+            --primary-dark: #1E3A8A;
+            --accent: #F59E0B;
+            --accent-light: #FCD34D;
+            --success: #10B981;
+            --danger: #EF4444;
+            --bg-light: #F9FAFB;
+            --bg-white: #FFFFFF;
+            --text-dark: #1F2937;
+            --text-gray: #6B7280;
+            --border-light: #E5E7EB;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 顶部导航栏 */
+        header {
+            background-color: var(--bg-white);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* 主容器 */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow-lg);
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* 课程目标区域 */
+        .section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent);
+            display: inline-block;
+        }
+
+        .objectives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .objective-card {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .objective-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .objective-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .objective-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* 重难点区域 */
+        .highlights-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .highlight-box {
+            background-color: var(--bg-white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .highlight-box h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .highlight-box.focus h3 {
+            color: var(--success);
+        }
+
+        .highlight-box.challenge h3 {
+            color: var(--danger);
+        }
+
+        .highlight-icon {
+            font-size: 1.5rem;
+        }
+
+        .highlight-list {
+            list-style: none;
+        }
+
+        .highlight-list li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .highlight-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .highlight-box.focus li:before {
+            color: var(--success);
+        }
+
+        .highlight-box.challenge li:before {
+            color: var(--danger);
+        }
+
+        /* 七大浪费卡片 */
+        .wastes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .waste-card {
+            background-color: var(--bg-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .waste-card:nth-child(1) { animation-delay: 0.1s; }
+        .waste-card:nth-child(2) { animation-delay: 0.2s; }
+        .waste-card:nth-child(3) { animation-delay: 0.3s; }
+        .waste-card:nth-child(4) { animation-delay: 0.4s; }
+        .waste-card:nth-child(5) { animation-delay: 0.5s; }
+        .waste-card:nth-child(6) { animation-delay: 0.6s; }
+        .waste-card:nth-child(7) { animation-delay: 0.7s; }
+
+        .waste-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .waste-header {
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .waste-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .waste-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            opacity: 0.2;
+            position: absolute;
+            top: -10px;
+            right: 10px;
+        }
+
+        .waste-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .waste-subtitle {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .waste-body {
+            padding: 1.5rem;
+        }
+
+        .waste-definition {
+            background-color: var(--bg-light);
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .waste-definition label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .waste-definition p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .waste-manifestation {
+            margin-top: 1rem;
+        }
+
+        .waste-manifestation label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .manifestation-list {
+            list-style: none;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .manifestation-list li {
+            padding: 0.35rem 0;
+            padding-left: 1.25rem;
+            position: relative;
+        }
+
+        .manifestation-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* 核心内容展示 */
+        .core-content {
+            background-color: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+        }
+
+        .core-content h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .methodology-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .methodology-item {
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-white) 100%);
+            padding: 1.5rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .methodology-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .methodology-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .methodology-item p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* 动画 */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.2;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero {
+                padding: 2rem 1rem;
+            }
+
+            .main-container {
+                padding: 1.5rem 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .highlights-container {
+                grid-template-columns: 1fr;
+            }
+
+            .wastes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-meta {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .objectives-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header>
+        <div class="header-container">
+            <div class="logo">精益物流课程</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#objectives">课程目标</a></li>
+                    <li><a href="#highlights">重难点</a></li>
+                    <li><a href="#wastes">七大浪费</a></li>
+                    <li><a href="#methodology">改善方法</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 英雄区域 -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>精益物流管理与改善</h1>
+                <p>深入理解精益理论在物流场景中的应用，掌握识别与消除"七大浪费"的实战方法，提升物流运作效率。</p>
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <span>📚</span>
+                        <span>核心理论：精益七大浪费</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>🎯</span>
+                        <span>实战工具：价值流分析与ECRS原则</span>
+                    </div>
+                    <div class="meta-item">
+                        <span>✨</span>
+                        <span>目标：物流效率提升</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 课程目标 -->
+        <section class="section" id="objectives">
+            <h2 class="section-title">课程目标</h2>
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <h3>🧠 理论理解</h3>
+                    <p>深刻理解精益理论在物流场景中的核心价值，掌握精益思想的本质与应用逻辑。</p>
+                </div>
+                <div class="objective-card">
+                    <h3>🔍 识别能力</h3>
+                    <p>学会识别物流运作中的"七大浪费"，培养发现问题的敏锐眼光和系统思维。</p>
+                </div>
+                <div class="objective-card">
+                    <h3>⚙️ 实战技能</h3>
+                    <p>掌握物流效率提升的实战工具与改善方法，能够制定并实施改善方案。</p>
+                </div>
+                <div class="objective-card">
+                    <h3>💡 创新思维</h3>
+                    <p>培养持续改善的意识，学会用数据驱动的方法评估改善效果，形成改善文化。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教学重难点 -->
+        <section class="section" id="highlights">
+            <h2 class="section-title">教学重难点</h2>
+            <div class="highlights-container">
+                <div class="highlight-box focus">
+                    <h3>
+                        <span class="highlight-icon">✓</span>
+                        教学重点
+                    </h3>
+                    <ul class="highlight-list">
+                        <li>物流七大浪费的定义与识别方法</li>
+                        <li>价值流分析（VSM）在物流中的应用</li>
+                        <li>5Why分析法探究浪费根源</li>
+                        <li>ECRS原则的实际运用</li>
+                        <li>物流KPI与改善效果评估</li>
+                    </ul>
+                </div>
+                <div class="highlight-box challenge">
+                    <h3>
+                        <span class="highlight-icon">⚠</span>
+                        教学难点
+                    </h3>
+                    <ul class="highlight-list">
+                        <li>将生产精益理论灵活适配到复杂的物流动态场景</li>
+                        <li>识别隐性浪费（管理不当导致的等待等）</li>
+                        <li>量化无形浪费的成本与影响</li>
+                        <li>在资源约束下制定可行的改善方案</li>
+                        <li>推动改善方案的落地与持续优化</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 七大浪费核心内容 -->
+        <section class="section" id="wastes">
+            <h2 class="section-title">精益物流七大浪费</h2>
+            <p style="color: var(--text-gray); margin-bottom: 2rem; font-size: 1rem;">
+                精益理论中的七大浪费经过适配性转述，针对物流场景进行了专业化解读。每种浪费都有其典型表现与改善方向。
+            </p>
+
+            <div class="wastes-grid">
+                <!-- 浪费1：运输浪费 -->
+                <div class="waste-card">
+                    <div class="waste-header">
+                        <div class="waste-number">1</div>
+                        <div class="waste-title">运输浪费</div>
+                        <div class="waste-subtitle">无效搬运与二次触碰</div>
+                    </div>
+                    <div class="waste-body">
+                        <div class="waste-definition">
+                            <label>物流场景定义</label>
+                            <p>指仓库内不必要的货物移位、动线交叉、空车回程等无增值的搬运活动。</p>
+                        </div>
+                        <div class="waste-manifestation">
+                            <label>典型表现</label>
+                            <ul class="manifestation-list">
+                                <li>仓库内货物反复移位</li>
+                                <li>拣货后需二次搬运</li>
+                                <li>运输车辆空车回程</li>
+                                <li>动线设计不合理</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浪费2：库存浪费 -->
+                <div class="waste-card">
+                    <div class="waste-header">
+                        <div class="waste-number">2</div>
+                        <div class="waste-title">库存浪费</div>
+                        <div class="waste-subtitle">积压与呆滞物资</div>
+                    </div>
+                    <div class="waste-body">
+                        <div class="waste-definition">
+                            <label>物流场景定义</label>
+                            <p>指库位占用率过高、周转率低、安全库存设置不合理导致的资金占用与管理成本增加。</p>
+                        </div>
+                        <div class="waste-manifestation">
+                            <label>典型表现</label>
+                            <ul class="manifestation-list">
+                                <li>呆滞物资长期占用库位</li>
+                                <li>安全库存设置过高</li>
+                                <li>库存周转率低下</li>
+                                <li>库位利用率不足</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浪费3：动作浪费 -->
+                <div class="waste-card">
+                    <div class="waste-header">
+                        <div class="waste-number">3</div>
+                        <div class="waste-title">动作浪费</div>
+                        <div class="waste-subtitle">非增值操作动作</div>
+                    </div>
+                    <div class="waste-body">
+                        <div class="waste-definition">
+                            <label>物流场景定义</label>
+                            <p>指拣货路径过长、频繁寻找货物、不必要的弯腰或登高取货等低效操作动作。</p>
+                        </div>
+                        <div class="waste-manifestation">
+                            <label>典型表现</label>
+                            <ul class="manifestation-list">
+                                <li>拣货路径规划不优</li>
+                                <li>货物放置位置不合理</li>
+                                <li>频繁弯腰或登高</li>
+                                <li>寻找货物时间长</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浪费4：等待浪费 -->
+                <div class="waste-card">
+                    <div class="waste-header">
+                        <div class="waste-number">4</div>
+                        <div class="waste-title">等待浪费</div>
+                        <div class="waste-subtitle">流程衔接失调</div>
+                    </div>
+                    <div class="waste-body">
+                        <div class="waste-definition">
+                            <label>物流场景定义</label>
+                            <p>指司机等单、装卸工等车、系统响应缓慢、审批滞后等流程衔接不畅导致的时间浪费。</p>
+                        </div>
+                        <div class="waste-manifestation">
+                            <label>典型表现</label>
+                            <ul class="manifestation-list">
+                                <li>司机等待装卸</li>
+                                <li>系统处理缓慢</li>
+                                <li>审批流程冗长</li>
+                                <li>信息传递延迟</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浪费5：过度处理 -->
+                <div class="waste-card">
+                    <div class="waste-header">
+                        <div class="waste-number">5</div>
+                        <div class="waste-title">过度处理</div>
+                        <div class="waste-subtitle">冗余环节与过度包装</div>
+                    </div>
+                    <div class="waste-body">
+                        <div class="waste-definition">
+                            <label>物流场景定义</label>
+                            <p>指重复盘点、多余的单据流转、不必要的精细包装等超出客户需求的处理活动。</p>
+                        </div>
+                        <div class="waste-manifestation">
+                            <label>典型表现</label>
+                            <ul class="manifestation-list">
+                                <li>重复盘点与核对</li>
+                                <li>冗余的单据流转</li>
+                                <li>过度包装成本</li>
+                                <li>不必要的检验环节</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浪费6：生产过剩 -->
+                <div class="waste-card">
+                    <div class="waste-header">
+                        <div class="waste-number">6</div>
+                        <div class="waste-title">生产过剩</div>
+                        <div class="waste-subtitle">提前配送与过度备货</div>
+                    </div>
+                    <div class="waste-body">
+                        <div class="waste-definition">
+                            <label>物流场景定义</label>
+                            <p>指客户未要求提前送达却提前发货、为了凑整车而提前发货等不符合客户需求的配送行为。</p>
+                        </div>
+                        <div class="waste-manifestation">
+                            <label>典型表现</label>
+                            <ul class="manifestation-list">
+                                <li>提前发货导致库存压力</li>
+                                <li>凑整车提前发货</li>
+                                <li>过度备货占用资金</li>
+                                <li>不符合客户需求</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 浪费7：不良品浪费 -->
+                <div class="waste-card">
+                    <div class="waste-header">
+                        <div class="waste-number">7</div>
+                        <div class="waste-title">不良品浪费</div>
+                        <div class="waste-subtitle">货损货差与信息错误</div>
+                    </div>
+                    <div class="waste-body">
+                        <div class="waste-definition">
+                            <label>物流场景定义</label>
+                            <p>指运输破损、发错货、系统录入数据与实物不符等质量问题导致的损失与返工。</p>
+                        </div>
+                        <div class="waste-manifestation">
+                            <label>典型表现</label>
+                            <ul class="manifestation-list">
+                                <li>运输过程中破损</li>
+                                <li>发货错误</li>
+                                <li>数据与实物不符</li>
+                                <li>质量问题导致退货</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心改善方法 -->
+        <section class="section" id="methodology">
+            <h2 class="section-title">课程核心内容：改善方法论</h2>
+            <div class="core-content">
+                <h3>
+                    <span>🔧</span>
+                    精益物流改善的三步法
+                </h3>
+                <p style="color: var(--text-gray); margin-bottom: 1.5rem;">
+                    通过系统的方法论框架，学员可以有效地识别、分析并消除物流运作中的浪费。
+                </p>
+                <div class="methodology-grid">
+                    <div class="methodology-item">
+                        <h4>第一步：识别浪费</h4>
+                        <p>通过现场观察、数据分析和流程审视，识别物流运作中的各类浪费现象，建立浪费清单。</p>
+                    </div>
+                    <div class="methodology-item">
+                        <h4>第二步：分析根源（5Why）</h4>
+                        <p>利用5Why分析法逐层深入探究浪费的根本原因，避免头痛医头、脚痛医脚的表面改善。</p>
+                    </div>
+                    <div class="methodology-item">
+                        <h4>第三步：制定改善方案</h4>
+                        <p>应用ECRS原则（取消、合并、重组、简化）制定改善方案，并通过试点验证与推广。</p>
+                    </div>
+                    <div class="methodology-item">
+                        <h4>价值流分析（VSM）</h4>
+                        <p>绘制物流流程的价值流图，区分增值与非增值活动，为改善方向提供清晰的数据支撑。</p>
+                    </div>
+                    <div class="methodology-item">
+                        <h4>ECRS原则详解</h4>
+                        <p><strong>E</strong>liminate（取消）不必要环节 → <strong>C</strong>ombine（合并）相似活动 → <strong>R</strong>earrange（重组）流程顺序 → <strong>S</strong>implify（简化）操作方法。</p>
+                    </div>
+                    <div class="methodology-item">
+                        <h4>效果评估与持续改善</h4>
+                        <p>建立KPI体系，量化改善效果，形成持续改善的文化与机制，确保改善的长期有效性。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2024 精益物流管理与改善课程 | 基于精益理论的物流优化实战指南</p>
+    </footer>
+
+    <script>
+        // 平滑滚动导航
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // 页面加载时的动画触发
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '1';
+        });
+    </script>
+</body>
+</html>
